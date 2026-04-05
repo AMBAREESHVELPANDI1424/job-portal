@@ -172,48 +172,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ===== CHOOSE YOUR PATH ===== */}
-      {!user && (
-        <section className="path-section">
-          <div className="container">
-            <div className="section-header">
-              <h2>Choose Your Path</h2>
-              <p>Whether you're hiring or looking for work, we've got you covered</p>
-            </div>
-            <div className="path-grid">
-              <Link to="/for-jobseekers" className="path-card path-jobseeker">
-                <div className="path-card-glow"></div>
-                <div className="path-card-content">
-                  <div className="path-icon"><FiSearch /></div>
-                  <h3>I'm a Job Seeker</h3>
-                  <p>Browse thousands of jobs, upload your resume, and get hired by top companies.</p>
-                  <ul className="path-features">
-                    <li><FiCheckCircle /> Search & filter jobs</li>
-                    <li><FiCheckCircle /> One-click apply</li>
-                    <li><FiCheckCircle /> Track applications</li>
-                  </ul>
-                  <span className="path-cta">Get Started <FiArrowRight /></span>
-                </div>
-              </Link>
-
-              <Link to="/for-recruiters" className="path-card path-recruiter">
-                <div className="path-card-glow"></div>
-                <div className="path-card-content">
-                  <div className="path-icon"><FiBriefcase /></div>
-                  <h3>I'm a Recruiter</h3>
-                  <p>Post job openings, review applicants, and find the perfect candidates.</p>
-                  <ul className="path-features">
-                    <li><FiCheckCircle /> Post unlimited jobs</li>
-                    <li><FiCheckCircle /> Manage applicants</li>
-                    <li><FiCheckCircle /> Dashboard analytics</li>
-                  </ul>
-                  <span className="path-cta">Start Hiring <FiArrowRight /></span>
-                </div>
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ===== WHY JOBCONNECT ===== */}
       <section className="features-section">

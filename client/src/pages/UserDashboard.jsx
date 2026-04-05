@@ -26,7 +26,7 @@ const UserDashboard = () => {
 
   useEffect(() => {
     if (activeSection === 'applied' || activeSection === 'home') fetchApplications();
-    if (activeSection === 'browse') fetchJobs();
+    if (activeSection === 'browse' || activeSection === 'home') fetchJobs();
     if (activeSection === 'notifications') fetchNotifications();
   }, [activeSection]);
 
@@ -173,7 +173,7 @@ const UserDashboard = () => {
                 </div>
               </div>
 
-              {applications.length > 0 && (
+              {applications.length > 0 ? (
                 <div className="recent-section">
                   <div className="recent-header">
                     <h2>Recent Applications</h2>
@@ -189,6 +189,28 @@ const UserDashboard = () => {
                         <span className={`status-badge ${getStatusClass(app.status)}`}>{app.status}</span>
                       </div>
                     ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="dash-getstarted">
+                  <h2>Get Started 🚀</h2>
+                  <p>You haven't applied to any jobs yet. Here's what you can do:</p>
+                  <div className="getstarted-actions">
+                    <button className="gs-card" onClick={() => setActiveSection('browse')}>
+                      <div className="gs-icon"><FiBriefcase /></div>
+                      <h3>Browse Jobs</h3>
+                      <p>Explore {jobs.length} open positions waiting for you</p>
+                    </button>
+                    <button className="gs-card" onClick={() => setActiveSection('profile')}>
+                      <div className="gs-icon"><FiUser /></div>
+                      <h3>Complete Profile</h3>
+                      <p>Add your skills and resume to stand out to recruiters</p>
+                    </button>
+                    <button className="gs-card" onClick={() => setActiveSection('notifications')}>
+                      <div className="gs-icon"><FiBell /></div>
+                      <h3>Notifications</h3>
+                      <p>Stay updated on application status and new job alerts</p>
+                    </button>
                   </div>
                 </div>
               )}

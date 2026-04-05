@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FiUser, FiMail, FiLock, FiSearch } from 'react-icons/fi';
+import { FiUser, FiMail, FiLock, FiSearch, FiArrowLeft } from 'react-icons/fi';
 import '../styles/forms.css';
 
 const RegisterJobSeeker = () => {
@@ -30,6 +30,9 @@ const RegisterJobSeeker = () => {
 
   return (
     <div className="auth-page">
+      <button className="auth-back-btn" onClick={() => navigate(-1)}>
+        <FiArrowLeft /> Back
+      </button>
       <div className="auth-card">
         <div className="auth-header">
           <div className="auth-icon" style={{ background: 'linear-gradient(135deg, #3b82f6, #06b6d4)' }}><FiSearch /></div>

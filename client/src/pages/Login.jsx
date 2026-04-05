@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FiMail, FiLock, FiLogIn } from 'react-icons/fi';
+import { FiMail, FiLock, FiLogIn, FiArrowLeft } from 'react-icons/fi';
 import '../styles/forms.css';
 
 const Login = () => {
@@ -16,7 +16,6 @@ const Login = () => {
     e.preventDefault();
     setError('');
     setLoading(true);
-
     try {
       const user = await login(email, password);
       switch (user.role) {
@@ -33,6 +32,9 @@ const Login = () => {
 
   return (
     <div className="auth-page">
+      <button className="auth-back-btn" onClick={() => navigate(-1)}>
+        <FiArrowLeft /> Back
+      </button>
       <div className="auth-card">
         <div className="auth-header">
           <div className="auth-icon"><FiLogIn /></div>

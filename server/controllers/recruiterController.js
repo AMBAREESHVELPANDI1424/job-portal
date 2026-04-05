@@ -125,7 +125,7 @@ exports.getApplicants = async (req, res, next) => {
     }
 
     const applications = await Application.find({ jobId: req.params.id })
-      .populate("userId", "name email phone skills resumePath profileImage")
+      .populate("userId", "name email phone skills resumePath profilePicture")
       .sort({ appliedAt: -1 });
 
     res.json({ applications });

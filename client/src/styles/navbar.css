@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(10, 14, 26, 0.85);
+  background: var(--bg-glass);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-color);
@@ -70,7 +70,7 @@
 
 .nav-link:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .nav-icon {
@@ -107,37 +107,80 @@
   padding: 8px;
 }
 
-/* Dual Signup Buttons */
-.nav-signup-group {
-  display: flex;
-  gap: 6px;
+/* Single Sign Up Dropdown */
+.nav-signup-dropdown {
+  position: relative;
   margin-left: 4px;
 }
 
 .btn-nav-signup {
   display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
+  gap: 6px;
+  padding: 9px 18px;
   border-radius: var(--radius-sm);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: white;
-  text-decoration: none;
+  background: var(--gradient-primary);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
   transition: var(--transition);
-}
-
-.btn-nav-seeker {
-  background: linear-gradient(135deg, #3b82f6, #06b6d4);
-}
-
-.btn-nav-recruiter {
-  background: linear-gradient(135deg, #a855f7, #6366f1);
 }
 
 .btn-nav-signup:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  color: white;
+  box-shadow: var(--shadow-glow);
+}
+
+.signup-chevron {
+  transition: transform 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.signup-chevron.open {
+  transform: rotate(180deg);
+}
+
+.signup-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  animation: dropdownIn 0.15s ease;
+}
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.signup-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.signup-dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-primary);
 }
 
 @media (max-width: 768px) {
@@ -173,14 +216,23 @@
     padding: 12px;
   }
 
-  .nav-signup-group {
-    flex-direction: column;
+  .nav-signup-dropdown {
     width: 100%;
     margin-left: 0;
   }
 
   .btn-nav-signup {
+    width: 100%;
     justify-content: center;
     padding: 12px;
+  }
+
+  .signup-dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background: rgba(0, 0, 0, 0.03);
+    margin-top: 4px;
+    animation: none;
   }
 }

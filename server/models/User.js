@@ -33,7 +33,6 @@ const userSchema = new mongoose.Schema(
     },
     phone: { type: String, default: "" },
     bio: { type: String, default: "" },
-    profileImage: { type: String, default: "" },
 
     // Recruiter-specific fields
     companyName: { type: String, default: "" },

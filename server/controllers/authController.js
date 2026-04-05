@@ -74,7 +74,6 @@ exports.login = async (req, res, next) => {
         status: user.status,
         phone: user.phone,
         bio: user.bio,
-        profileImage: user.profileImage,
         profilePicture: user.profilePicture,
         companyName: user.companyName,
         skills: user.skills,
@@ -105,7 +104,7 @@ exports.getMe = async (req, res, next) => {
 exports.updateProfile = async (req, res, next) => {
   try {
     const allowedFields = [
-      "name", "phone", "bio", "profileImage", "profilePicture",
+      "name", "phone", "bio", "profilePicture",
       "companyName", "companyLogo", "companyDescription", "companyWebsite",
       "skills", "resumePath", "location", "education", "experience", "description",
     ];

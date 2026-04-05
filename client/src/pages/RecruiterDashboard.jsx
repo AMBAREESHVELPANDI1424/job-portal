@@ -361,8 +361,8 @@ const RecruiterDashboard = () => {
                         <div key={app._id} className="rec-applicant-card">
                           <div className="rac-top">
                             <div className="rac-avatar">
-                              {app.userId?.profileImage ? (
-                                <img src={`${SERVER_URL}${app.userId.profileImage}`} alt="" />
+                              {app.userId?.profilePicture ? (
+                                <img src={`${SERVER_URL}${app.userId.profilePicture}`} alt="" />
                               ) : (
                                 <div className="rac-avatar-ph">{getInitials(app.userId?.name)}</div>
                               )}
